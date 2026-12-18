@@ -2,9 +2,13 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Encrypt Posts",
+      "label": "Decrypt Posts",
+      "detail": "Git Bash on Windows, bash elsewhere",
       "type": "shell",
-      "command": "bash scripts/encrypt_posts.sh",
+      "command": "bash scripts/decrypt_posts.sh",
+      "windows": {
+        "command": "& 'C:/Program Files/Git/bin/bash.exe' scripts/decrypt_posts.sh"
+      },
       "options": {
         "env": {
           "POST_DECRYPT_PASSPHRASE": "${input:passphrase}"
@@ -13,17 +17,48 @@
       "problemMatcher": []
     },
     {
-      "label": "Decrypt + Build + Serve",
-      "dependsOn": ["Decrypt Posts", "Serve Jekyll Site"],
-      "dependsOrder": "sequence"
-    },
-    {
-      "label": "Decrypt Posts",
+      "label": "Decrypt Posts (WSL)",
+      "detail": "WSL bash; WSLENV passes the passphrase through",
       "type": "shell",
       "command": "bash scripts/decrypt_posts.sh",
+      "windows": {
+        "command": "wsl bash scripts/decrypt_posts.sh"
+      },
+      "options": {
+        "env": {
+          "POST_DECRYPT_PASSPHRASE": "${input:passphrase}",
+          "WSLENV": "POST_DECRYPT_PASSPHRASE"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Encrypt Posts",
+      "detail": "Git Bash on Windows, bash elsewhere",
+      "type": "shell",
+      "command": "bash scripts/encrypt_posts.sh",
+      "windows": {
+        "command": "& 'C:/Program Files/Git/bin/bash.exe' scripts/encrypt_posts.sh"
+      },
       "options": {
         "env": {
           "POST_DECRYPT_PASSPHRASE": "${input:passphrase}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Encrypt Posts (WSL)",
+      "detail": "WSL bash; WSLENV passes the passphrase through",
+      "type": "shell",
+      "command": "bash scripts/encrypt_posts.sh",
+      "windows": {
+        "command": "wsl bash scripts/encrypt_posts.sh"
+      },
+      "options": {
+        "env": {
+          "POST_DECRYPT_PASSPHRASE": "${input:passphrase}",
+          "WSLENV": "POST_DECRYPT_PASSPHRASE"
         }
       },
       "problemMatcher": []
@@ -31,13 +66,13 @@
     {
       "label": "Build Site",
       "type": "shell",
-      "command": "bundle exec jekyll build",
+      "command": "docker compose run --rm build",
       "problemMatcher": []
     },
     {
       "label": "Serve Jekyll Site",
       "type": "shell",
-      "command": "bundle exec jekyll serve --livereload --future",
+      "command": "docker compose up site",
       "isBackground": true,
       "problemMatcher": [
         {
@@ -53,6 +88,32 @@
           }
         }
       ]
+    },
+    {
+      "label": "Stop Jekyll Site",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Decrypt + Serve",
+      "dependsOn": ["Decrypt Posts", "Serve Jekyll Site"],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "Decrypt + Serve (WSL)",
+      "dependsOn": ["Decrypt Posts (WSL)", "Serve Jekyll Site"],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "Stop + Encrypt",
+      "dependsOn": ["Stop Jekyll Site", "Encrypt Posts"],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "Stop + Encrypt (WSL)",
+      "dependsOn": ["Stop Jekyll Site", "Encrypt Posts (WSL)"],
+      "dependsOrder": "sequence"
     }
   ],
   "inputs": [

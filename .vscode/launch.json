@@ -2,13 +2,22 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Serve and Debug Jekyll (Full Workflow)",
+      "name": "Serve and Debug Jekyll (Windows)",
       "type": "msedge",
       "request": "launch",
-      "preLaunchTask": "Decrypt + Build + Serve",
+      "preLaunchTask": "Decrypt + Serve",
       "url": "http://localhost:4000",
       "webRoot": "${workspaceFolder}",
-      "postDebugTask": "Encrypt Posts"
+      "postDebugTask": "Stop + Encrypt"
+    },
+    {
+      "name": "Serve and Debug Jekyll (WSL bash)",
+      "type": "msedge",
+      "request": "launch",
+      "preLaunchTask": "Decrypt + Serve (WSL)",
+      "url": "http://localhost:4000",
+      "webRoot": "${workspaceFolder}",
+      "postDebugTask": "Stop + Encrypt (WSL)"
     }
   ]
 }
